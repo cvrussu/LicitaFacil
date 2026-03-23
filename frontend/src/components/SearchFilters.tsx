@@ -24,17 +24,20 @@ export function SearchFiltersBar({ filters, onChange }: Props) {
   const set = (patch: Partial<Filters>) => onChange({ ...filters, ...patch });
   const hasFilters = JSON.stringify(filters) !== JSON.stringify(EMPTY);
 
+  const selectClass = "input-enhanced w-full px-3 py-2 text-sm text-gray-700 bg-white focus:outline-none appearance-none cursor-pointer";
+  const inputClass = "input-enhanced w-full px-3 py-2 text-sm text-gray-700 focus:outline-none";
+
   return (
-    <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm">
+    <div className="filter-bar p-4">
       {/* Keyword search */}
       <div className="relative mb-4">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
         <input
           type="text"
           placeholder="Buscar por palabra clave, organismo o título..."
           value={filters.keyword}
           onChange={(e) => set({ keyword: e.target.value })}
-          className="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+          className="input-enhanced w-full pl-10 pr-4 py-2.5 text-sm text-gray-700 focus:outline-none"
         />
       </div>
 
@@ -43,7 +46,7 @@ export function SearchFiltersBar({ filters, onChange }: Props) {
         <select
           value={filters.region}
           onChange={(e) => set({ region: e.target.value })}
-          className="border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className={selectClass}
         >
           <option value="">Todas las regiones</option>
           {REGIONES.map((r) => (
@@ -54,7 +57,7 @@ export function SearchFiltersBar({ filters, onChange }: Props) {
         <select
           value={filters.categoria}
           onChange={(e) => set({ categoria: e.target.value })}
-          className="border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className={selectClass}
         >
           <option value="">Todas las categorías</option>
           {CATEGORIAS.map((c) => (
@@ -65,7 +68,7 @@ export function SearchFiltersBar({ filters, onChange }: Props) {
         <select
           value={filters.estado}
           onChange={(e) => set({ estado: e.target.value })}
-          className="border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className={selectClass}
         >
           <option value="">Todos los estados</option>
           {ESTADOS.map((e) => (
@@ -78,7 +81,7 @@ export function SearchFiltersBar({ filters, onChange }: Props) {
           placeholder="Presupuesto mín ($)"
           value={filters.presupuesto_min ?? ""}
           onChange={(e) => set({ presupuesto_min: e.target.value ? Number(e.target.value) : null })}
-          className="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className={inputClass}
         />
 
         <input
@@ -86,13 +89,13 @@ export function SearchFiltersBar({ filters, onChange }: Props) {
           placeholder="Presupuesto máx ($)"
           value={filters.presupuesto_max ?? ""}
           onChange={(e) => set({ presupuesto_max: e.target.value ? Number(e.target.value) : null })}
-          className="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className={inputClass}
         />
 
         {hasFilters && (
           <button
             onClick={() => onChange(EMPTY)}
-            className="flex items-center justify-center gap-1 border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-500 hover:text-red-500 hover:border-red-300 transition-colors"
+            className="flex items-center justify-center gap-1.5 input-enhanced px-3 py-2 text-sm text-gray-500 hover:text-red-500 transition-colors cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
             Limpiar

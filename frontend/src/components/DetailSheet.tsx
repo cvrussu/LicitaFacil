@@ -80,9 +80,21 @@ export function DetailSheet({ detail, loading, onClose }: Props) {
       <div className="absolute inset-0 bg-black/30 backdrop-blur-sm" onClick={onClose} />
 
       {/* Panel */}
-      <div className="relative w-full max-w-xl bg-white shadow-2xl overflow-y-auto animate-slide-in">
+      <div
+        className="relative w-full max-w-xl overflow-y-auto animate-slide-in"
+        style={{
+          background: "var(--surface)",
+          boxShadow: "-8px 0 40px rgba(15,23,42,0.12), -1px 0 0 rgba(15,23,42,0.06)",
+        }}
+      >
         {/* Header */}
-        <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-start justify-between z-10">
+        <div
+          className="sticky top-0 px-6 py-4 flex items-start justify-between z-10"
+          style={{
+            background: "var(--surface)",
+            borderBottom: "1px solid var(--border-subtle)",
+          }}
+        >
           <div className="pr-4">
             {loading ? (
               <>
@@ -96,8 +108,14 @@ export function DetailSheet({ detail, loading, onClose }: Props) {
               </>
             )}
           </div>
-          <button onClick={onClose} className="p-1 hover:bg-gray-100 rounded-lg transition-colors">
-            <X className="w-5 h-5 text-gray-400" />
+          <button
+            onClick={onClose}
+            className="p-1.5 rounded-lg transition-colors shrink-0"
+            style={{ background: "transparent" }}
+            onMouseEnter={(e) => (e.currentTarget.style.background = "var(--surface-2)")}
+            onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
+          >
+            <X className="w-4 h-4 text-gray-400" />
           </button>
         </div>
 
@@ -111,21 +129,45 @@ export function DetailSheet({ detail, loading, onClose }: Props) {
           <div className="p-6 space-y-6">
             {/* Quick info cards */}
             <div className="grid grid-cols-2 gap-3">
-              <div className="bg-blue-50 rounded-lg p-3">
-                <p className="text-xs text-blue-500 font-medium">Presupuesto</p>
-                <p className="text-lg font-bold text-blue-900">{formatCLP(detail.presupuesto)}</p>
+              <div
+                className="rounded-xl p-3"
+                style={{
+                  background: "rgba(37,99,235,0.06)",
+                  border: "1px solid rgba(37,99,235,0.12)",
+                }}
+              >
+                <p className="text-xs text-blue-500 font-semibold uppercase tracking-wide mb-1">Presupuesto</p>
+                <p className="text-base font-bold text-blue-900 leading-tight">{formatCLP(detail.presupuesto)}</p>
               </div>
-              <div className="bg-amber-50 rounded-lg p-3">
-                <p className="text-xs text-amber-500 font-medium">Cierre</p>
-                <p className="text-lg font-bold text-amber-900">{formatDate(detail.fecha_cierre)}</p>
-                <p className="text-xs text-amber-600">{detail.dias_restantes > 0 ? `${detail.dias_restantes} días restantes` : "Cerrada"}</p>
+              <div
+                className="rounded-xl p-3"
+                style={{
+                  background: "rgba(217,119,6,0.06)",
+                  border: "1px solid rgba(217,119,6,0.12)",
+                }}
+              >
+                <p className="text-xs text-amber-600 font-semibold uppercase tracking-wide mb-1">Cierre</p>
+                <p className="text-base font-bold text-amber-900 leading-tight">{formatDate(detail.fecha_cierre)}</p>
+                <p className="text-xs text-amber-600 mt-0.5">{detail.dias_restantes > 0 ? `${detail.dias_restantes} días restantes` : "Cerrada"}</p>
               </div>
-              <div className="bg-gray-50 rounded-lg p-3">
-                <p className="text-xs text-gray-500 font-medium">Región</p>
+              <div
+                className="rounded-xl p-3"
+                style={{
+                  background: "var(--surface-2)",
+                  border: "1px solid var(--border-card)",
+                }}
+              >
+                <p className="text-xs text-gray-400 font-semibold uppercase tracking-wide mb-1">Región</p>
                 <p className="text-sm font-semibold text-gray-800">{detail.region}</p>
               </div>
-              <div className="bg-gray-50 rounded-lg p-3">
-                <p className="text-xs text-gray-500 font-medium">Categoría</p>
+              <div
+                className="rounded-xl p-3"
+                style={{
+                  background: "var(--surface-2)",
+                  border: "1px solid var(--border-card)",
+                }}
+              >
+                <p className="text-xs text-gray-400 font-semibold uppercase tracking-wide mb-1">Categoría</p>
                 <p className="text-sm font-semibold text-gray-800">{detail.categoria}</p>
               </div>
             </div>
@@ -133,7 +175,7 @@ export function DetailSheet({ detail, loading, onClose }: Props) {
             {/* Description */}
             {detail.descripcion && (
               <section>
-                <h3 className="flex items-center gap-2 text-sm font-semibold text-gray-900 mb-2">
+                <h3 className="flex items-center gap-2 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">
                   <Target className="w-4 h-4 text-blue-500" />
                   Descripción
                 </h3>
@@ -144,7 +186,7 @@ export function DetailSheet({ detail, loading, onClose }: Props) {
             {/* Requirements */}
             {detail.requisitos.length > 0 && (
               <section>
-                <h3 className="flex items-center gap-2 text-sm font-semibold text-gray-900 mb-2">
+                <h3 className="flex items-center gap-2 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">
                   <CheckSquare className="w-4 h-4 text-emerald-500" />
                   Requisitos
                 </h3>
@@ -162,7 +204,7 @@ export function DetailSheet({ detail, loading, onClose }: Props) {
             {/* Evaluation criteria */}
             {detail.criterios_evaluacion.length > 0 && (
               <section>
-                <h3 className="flex items-center gap-2 text-sm font-semibold text-gray-900 mb-2">
+                <h3 className="flex items-center gap-2 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">
                   <Target className="w-4 h-4 text-purple-500" />
                   Criterios de evaluación
                 </h3>
@@ -188,7 +230,7 @@ export function DetailSheet({ detail, loading, onClose }: Props) {
             {/* Required documents */}
             {detail.documentos_requeridos.length > 0 && (
               <section>
-                <h3 className="flex items-center gap-2 text-sm font-semibold text-gray-900 mb-2">
+                <h3 className="flex items-center gap-2 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">
                   <FileText className="w-4 h-4 text-orange-500" />
                   Documentos requeridos
                 </h3>
@@ -206,7 +248,7 @@ export function DetailSheet({ detail, loading, onClose }: Props) {
             {/* Key dates */}
             {detail.fechas_clave.length > 0 && (
               <section>
-                <h3 className="flex items-center gap-2 text-sm font-semibold text-gray-900 mb-2">
+                <h3 className="flex items-center gap-2 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">
                   <Calendar className="w-4 h-4 text-blue-500" />
                   Fechas clave
                 </h3>
@@ -222,12 +264,12 @@ export function DetailSheet({ detail, loading, onClose }: Props) {
             )}
 
             {/* Action buttons */}
-            <div className="border-t border-gray-200 pt-4 space-y-3">
+            <div className="pt-4 space-y-3" style={{ borderTop: "1px solid var(--border-subtle)" }}>
               <a
                 href={detail.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 w-full bg-blue-600 text-white py-2.5 rounded-lg text-sm font-semibold hover:bg-blue-700 transition-colors"
+                className="btn-primary w-full"
               >
                 <ExternalLink className="w-4 h-4" />
                 Ver en Mercado Público
@@ -237,7 +279,12 @@ export function DetailSheet({ detail, loading, onClose }: Props) {
 
               <button
                 onClick={() => setShowPrompt(!showPrompt)}
-                className="flex items-center justify-center gap-2 w-full bg-purple-600 text-white py-2.5 rounded-lg text-sm font-semibold hover:bg-purple-700 transition-colors"
+                className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-semibold text-white transition-all duration-300"
+                style={{
+                  background: "linear-gradient(135deg, #7c3aed 0%, #9333ea 100%)",
+                  border: "1px solid rgba(255,255,255,0.1)",
+                  boxShadow: showPrompt ? "0 4px 16px rgba(124,58,237,0.35)" : "none",
+                }}
               >
                 <Sparkles className="w-4 h-4" />
                 Generar prompt para IA

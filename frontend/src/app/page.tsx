@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { SearchFiltersBar } from "@/components/SearchFilters";
 import { ResultsTable } from "@/components/ResultsTable";
 import { DetailSheet } from "@/components/DetailSheet";
@@ -30,6 +30,25 @@ export default function Dashboard() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [detail, setDetail] = useState<LicitacionDetail | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
+
+  // Intersection Observer for scroll animations
+  const observerRef = useRef<IntersectionObserver | null>(null);
+  useEffect(() => {
+    observerRef.current = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observerRef.current?.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+    const els = document.querySelectorAll("[data-animate]");
+    els.forEach((el) => observerRef.current?.observe(el));
+    return () => observerRef.current?.disconnect();
+  }, []);
 
   const debouncedKeyword = useDebounce(filters.keyword, 400);
   const debouncedFilters = { ...filters, keyword: debouncedKeyword };
@@ -88,59 +107,101 @@ export default function Dashboard() {
   const totalPages = Math.ceil(total / pageSize);
 
   return (
-    <div className="p-4 lg:p-8 max-w-7xl mx-auto space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-            <FileSearch className="w-7 h-7 text-blue-600" />
-            Licitaciones Públicas
-          </h1>
-          <p className="text-sm text-gray-500 mt-1">
-            Encuentra oportunidades de negocio en Mercado Público Chile
-          </p>
+    <div className="min-h-screen" style={{ background: "var(--background)" }}>
+      {/* Hero glow area */}
+      <div className="hero-glow px-6 lg:px-10 pt-10 pb-8 max-w-7xl mx-auto">
+        {/* Header */}
+        <div
+          className="flex items-start justify-between mb-8"
+          data-animate
+          data-animate-delay="1"
+        >
+          <div>
+            <div className="flex items-center gap-3 mb-2">
+              <div
+                className="w-10 h-10 rounded-xl flex items-center justify-center"
+                style={{
+                  background: "linear-gradient(135deg, #2563eb 0%, #3b82f6 100%)",
+                  boxShadow: "0 4px 14px rgba(37,99,235,0.35)",
+                }}
+              >
+                <FileSearch className="w-5 h-5 text-white" />
+              </div>
+              <h1
+                className="heading-hero text-gray-900"
+              >
+                Licitaciones Públicas
+              </h1>
+            </div>
+            <p className="text-sm text-gray-500 ml-13" style={{ marginLeft: "52px" }}>
+              Encuentra oportunidades de negocio en Mercado Público Chile
+            </p>
+          </div>
+
+          {/* Stats card */}
+          <div
+            className="card px-6 py-4 text-right shrink-0 hidden sm:block"
+            data-animate
+            data-animate-delay="2"
+          >
+            <p className="stat-number text-blue-600">
+              {loading ? (
+                <span className="inline-block w-16 h-8 skeleton-shimmer rounded-md" />
+              ) : (
+                total.toLocaleString("es-CL")
+              )}
+            </p>
+            <p className="text-xs text-gray-400 mt-0.5 font-medium uppercase tracking-wide">resultados</p>
+          </div>
         </div>
-        <div className="text-right">
-          <p className="text-2xl font-bold text-blue-600">{total}</p>
-          <p className="text-xs text-gray-500">resultados</p>
+
+        {/* Filters */}
+        <div data-animate data-animate-delay="2">
+          <SearchFiltersBar filters={filters} onChange={handleFilterChange} />
         </div>
       </div>
 
-      {/* Filters */}
-      <SearchFiltersBar filters={filters} onChange={handleFilterChange} />
-
-      {/* Results */}
-      <ResultsTable
-        licitaciones={results}
-        loading={loading}
-        onSelect={(id) => setSelectedId(id)}
-      />
-
-      {/* Pagination */}
-      {totalPages > 1 && (
-        <div className="flex items-center justify-center gap-4">
-          <button
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
-            disabled={page === 1}
-            className="flex items-center gap-1 px-4 py-2 border border-gray-200 rounded-lg text-sm text-gray-600 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-          >
-            <ChevronLeft className="w-4 h-4" />
-            Anterior
-          </button>
-          <span className="text-sm text-gray-500">
-            Página <span className="font-semibold text-gray-900">{page}</span> de{" "}
-            <span className="font-semibold text-gray-900">{totalPages}</span>
-          </span>
-          <button
-            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            disabled={page === totalPages}
-            className="flex items-center gap-1 px-4 py-2 border border-gray-200 rounded-lg text-sm text-gray-600 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-          >
-            Siguiente
-            <ChevronRight className="w-4 h-4" />
-          </button>
+      {/* Results section */}
+      <div className="px-6 lg:px-10 pb-10 max-w-7xl mx-auto space-y-5">
+        {/* Results */}
+        <div data-animate data-animate-delay="3">
+          <ResultsTable
+            licitaciones={results}
+            loading={loading}
+            onSelect={(id) => setSelectedId(id)}
+          />
         </div>
-      )}
+
+        {/* Pagination */}
+        {totalPages > 1 && (
+          <div className="flex items-center justify-center gap-3" data-animate data-animate-delay="4">
+            <button
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              disabled={page === 1}
+              className="flex items-center gap-1.5 px-4 py-2 input-enhanced text-sm text-gray-600 disabled:opacity-40 disabled:cursor-not-allowed hover:text-gray-900"
+            >
+              <ChevronLeft className="w-4 h-4" />
+              Anterior
+            </button>
+            <span
+              className="text-sm text-gray-400 px-3 py-2 rounded-lg"
+              style={{ background: "var(--surface)", border: "1px solid var(--border-card)" }}
+            >
+              <span className="font-semibold text-gray-700">{page}</span>
+              <span className="mx-1.5 text-gray-300">/</span>
+              <span className="font-semibold text-gray-700">{totalPages}</span>
+            </span>
+            <button
+              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+              disabled={page === totalPages}
+              className="flex items-center gap-1.5 px-4 py-2 input-enhanced text-sm text-gray-600 disabled:opacity-40 disabled:cursor-not-allowed hover:text-gray-900"
+            >
+              Siguiente
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        )}
+      </div>
 
       {/* Detail slide-over */}
       <DetailSheet

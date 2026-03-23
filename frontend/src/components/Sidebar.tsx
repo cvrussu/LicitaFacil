@@ -12,13 +12,14 @@ const NAV_ITEMS = [
 
 export function Sidebar() {
   return (
-    <aside className="hidden lg:flex flex-col w-64 bg-slate-900 text-white min-h-screen">
+    <aside className="sidebar-enhanced hidden lg:flex flex-col w-64 text-white min-h-screen">
       {/* Logo */}
-      <div className="px-6 py-5 border-b border-slate-700">
+      <div className="sidebar-logo-area px-6 py-5">
         <h1 className="text-xl font-bold tracking-tight">
-          <span className="text-blue-400">Licita</span>Fácil
+          <span className="text-blue-400">Licita</span>
+          <span className="text-white">Fácil</span>
         </h1>
-        <p className="text-xs text-slate-400 mt-0.5">Licitaciones públicas con IA</p>
+        <p className="text-xs text-slate-400 mt-1">Licitaciones públicas con IA</p>
       </div>
 
       {/* Nav */}
@@ -28,25 +29,25 @@ export function Sidebar() {
             key={item.label}
             href={item.disabled ? undefined : item.href}
             className={cn(
-              "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors",
+              "sidebar-nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm",
               item.active
-                ? "bg-blue-600/20 text-blue-300 font-medium"
+                ? "active text-blue-300 font-medium"
                 : item.disabled
-                ? "text-slate-500 cursor-not-allowed"
-                : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                ? "disabled text-slate-500 cursor-not-allowed"
+                : "text-slate-300 hover:text-white"
             )}
           >
-            <item.icon className="w-4 h-4" />
+            <item.icon className={cn("w-4 h-4 shrink-0", item.active ? "text-blue-400" : "")} />
             {item.label}
             {item.disabled && (
-              <span className="ml-auto text-[10px] bg-slate-700 text-slate-400 px-1.5 py-0.5 rounded">Pronto</span>
+              <span className="ml-auto text-[10px] bg-slate-800 text-slate-500 border border-slate-700 px-1.5 py-0.5 rounded-md">Pronto</span>
             )}
           </a>
         ))}
       </nav>
 
       {/* Footer */}
-      <div className="px-6 py-4 border-t border-slate-700">
+      <div className="px-6 py-4" style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }}>
         <p className="text-xs text-slate-500">UranoIA &middot; v1.0</p>
       </div>
     </aside>
