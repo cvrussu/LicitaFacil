@@ -215,7 +215,7 @@ async def fetch_active_licitaciones(fecha: date | None = None) -> list[dict[str,
     url = f"{BASE_URL}/licitaciones.json"
     results: list[dict[str, Any]] = []
 
-    async with httpx.AsyncClient(timeout=10.0) as client:
+    async with httpx.AsyncClient(timeout=60.0) as client:
         try:
             resp = await client.get(url, params=params)
             resp.raise_for_status()
