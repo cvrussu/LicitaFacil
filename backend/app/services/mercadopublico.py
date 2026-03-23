@@ -215,7 +215,7 @@ async def fetch_active_licitaciones(fecha: date | None = None) -> list[dict[str,
     url = f"{BASE_URL}/licitaciones.json"
     results: list[dict[str, Any]] = []
 
-    async with httpx.AsyncClient(timeout=30.0) as client:
+    async with httpx.AsyncClient(timeout=10.0) as client:
         try:
             resp = await client.get(url, params=params)
             resp.raise_for_status()
@@ -229,6 +229,8 @@ async def fetch_active_licitaciones(fecha: date | None = None) -> list[dict[str,
                 if parsed["fecha_cierre"]:
                     results.append(parsed)
 
+        except httpx.TimeoutException as e:
+            logger.warning(f"Mercado Público API timeout: {e}")
         except httpx.HTTPError as e:
             logger.error(f"Error fetching licitaciones: {e}")
         except Exception as e:

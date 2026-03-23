@@ -40,25 +40,34 @@ async def search_licitaciones(
     page_size: int = Query(20, ge=1, le=100),
 ):
     if _use_real_api():
-        # Fetch from real API
-        summaries = await fetch_active_licitaciones()
-        data = []
-        for s in summaries:
-            data.append({
-                "id": s["id"],
-                "codigo": s["codigo"],
-                "titulo": s["titulo"],
-                "organismo": "—",  # Not available in list view
-                "region": "—",
-                "categoria": "—",
-                "presupuesto": None,
-                "fecha_publicacion": date.today(),
-                "fecha_cierre": s["fecha_cierre"],
-                "estado": s["estado"],
-                "url": s["url"],
-                "dias_restantes": s["dias_restantes"],
-                "descripcion": "",
-            })
+        try:
+            summaries = await fetch_active_licitaciones()
+        except Exception as e:
+            logger.warning(f"Real API failed ({e}), using mock data")
+            summaries = []
+
+        if summaries:
+            data = [
+                {
+                    "id": s["id"],
+                    "codigo": s["codigo"],
+                    "titulo": s["titulo"],
+                    "organismo": "—",
+                    "region": "—",
+                    "categoria": "—",
+                    "presupuesto": None,
+                    "fecha_publicacion": date.today(),
+                    "fecha_cierre": s["fecha_cierre"],
+                    "estado": s["estado"],
+                    "url": s["url"],
+                    "dias_restantes": s["dias_restantes"],
+                    "descripcion": "",
+                }
+                for s in summaries
+            ]
+        else:
+            logger.info("Real API returned 0 results, falling back to mock data")
+            data = get_mock_data()
     else:
         data = get_mock_data()
 
